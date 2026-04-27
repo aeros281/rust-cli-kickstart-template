@@ -1,0 +1,42 @@
+name = "rust-cli-kickstart"
+kickstart_version = 1
+description = "A batteries-included Rust CLI starter: clap subcommands, figment config, tracing, and cross-platform GitHub Actions release automation."
+
+ignore = [
+    "template.toml",
+    "target",
+]
+
+# cliff.toml uses Tera {{ }} syntax (git-cliff), and releases.yml uses GitHub
+# Actions ${{ }} expressions — both would confuse kickstart's Tera renderer.
+copy_without_render = [
+    "cliff.toml",
+    ".github/workflows/releases.yml",
+]
+
+[[variables]]
+name = "project_name"
+default = "my-cli-app"
+prompt = "Project name (kebab-case — becomes the binary name and config file prefix)"
+validation = "^[a-z][a-z0-9-]*$"
+
+[[variables]]
+name = "author_name"
+default = "Your Name"
+prompt = "Author name"
+
+[[variables]]
+name = "author_email"
+default = "you@example.com"
+prompt = "Author email"
+
+[[variables]]
+name = "description"
+default = "A Rust CLI application"
+prompt = "Short project description"
+
+[[variables]]
+name = "license"
+default = "MIT"
+prompt = "License"
+choices = ["MIT", "Apache-2.0", "MIT OR Apache-2.0", "GPL-3.0"]

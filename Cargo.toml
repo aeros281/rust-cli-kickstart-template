@@ -1,11 +1,11 @@
 [package]
-name = "my-cli-app"
+name = "{{ project_name }}"
 version = "0.1.0"
 edition = "2024"
-authors = ["Your Name <you@example.com>"]
-description = "A Rust CLI application"
+authors = ["{{ author_name }} <{{ author_email }}>"]
+description = "{{ description }}"
 readme = "README.md"
-license = "MIT"
+license = "{{ license }}"
 
 [dependencies]
 anyhow = "1"

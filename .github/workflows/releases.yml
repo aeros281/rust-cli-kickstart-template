@@ -58,7 +58,7 @@ jobs:
       - name: Rename Artifacts
         shell: bash
         run: |
-          APP_NAME=my-cli-app
+          APP_NAME=$(grep -m1 '^name' Cargo.toml | sed -E 's/name = "(.*)"/\1/')
           ver=${GITHUB_REF#refs/tags/}
           ASSET_PATH=$APP_NAME-$ver-${{ matrix.target }}${{ matrix.ext }}
           mv target/${{ matrix.target }}/release/$APP_NAME${{ matrix.ext }} $ASSET_PATH

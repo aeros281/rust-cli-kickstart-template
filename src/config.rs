@@ -30,15 +30,15 @@ impl Default for Config {
 impl Config {
     /// Resolves config from (lowest → highest priority):
     ///   1. Compiled-in defaults
-    ///   2. `$HOME/.config/my-cli-app/config.{toml,yaml,json}`
-    ///   3. `./my-cli-app.{toml,yaml,json}` in the working directory
+    ///   2. `$HOME/.config/{{ project_name }}/config.{toml,yaml,json}`
+    ///   3. `./{{ project_name }}.{toml,yaml,json}` in the working directory
     ///   4. `APP_` environment variables  (e.g. `APP_APP__NAME=foo`)
     ///   5. Explicit `--config` path
     pub fn parse(explicit: Option<&str>) -> Result<Self> {
         let mut fig = Figment::from(figment::providers::Serialized::defaults(Config::default()));
 
         if let Some(home) = dirs::home_dir() {
-            let base = home.join(".config").join("my-cli-app");
+            let base = home.join(".config").join("{{ project_name }}");
             fig = fig
                 .admerge(Toml::file(base.join("config.toml")))
                 .admerge(Yaml::file(base.join("config.yaml")))
@@ -46,9 +46,9 @@ impl Config {
         }
 
         fig = fig
-            .admerge(Toml::file("my-cli-app.toml"))
-            .admerge(Yaml::file("my-cli-app.yaml"))
-            .admerge(Json::file("my-cli-app.json"))
+            .admerge(Toml::file("{{ project_name }}.toml"))
+            .admerge(Yaml::file("{{ project_name }}.yaml"))
+            .admerge(Json::file("{{ project_name }}.json"))
             .admerge(Env::prefixed("APP_").split("__"));
 
         if let Some(path) = explicit {

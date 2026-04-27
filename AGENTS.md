@@ -2,7 +2,7 @@
 
 Entry point for AI agents working on `my-cli-app` — a Rust CLI kickstart template.
 
-last-synced-commit: (set this to the first commit hash after init)
+last-synced-commit: 34a11f3
 
 ## How to use this file
 

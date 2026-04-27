@@ -1,6 +1,6 @@
-# my-cli-app
+# {{ project_name }}
 
-> A Rust CLI kickstart template. Rename and extend as needed.
+> {{ description }}
 
 ## Features
 
@@ -22,24 +22,17 @@ cargo run -- show-config
 
 Config is auto-discovered from (highest priority last):
 
-1. `$HOME/.config/my-cli-app/config.toml` (or `.yaml`/`.json`)
-2. `./my-cli-app.toml` in the working directory
+1. `$HOME/.config/{{ project_name }}/config.toml` (or `.yaml`/`.json`)
+2. `./{{ project_name }}.toml` in the working directory
 3. `APP_` environment variables (`APP_APP__NAME=Alice`)
 4. `--config <path>` flag
 
-Example `my-cli-app.toml`:
+Example `{{ project_name }}.toml`:
 
 ```toml
 [app]
 name = "Alice"
 ```
-
-## Renaming this template
-
-1. Replace all occurrences of `my-cli-app` and `my_cli_app` with your binary name.
-2. Update `authors` and `description` in `Cargo.toml`.
-3. Update `AGENTS.md` → set `last-synced-commit` to your first commit hash.
-4. Delete or replace the `hello` command with your own.
 
 ## Releasing
 
@@ -48,4 +41,4 @@ See [docs/releasing.md](docs/releasing.md) for the full process.
 
 ## License
 
-MIT
+{{ license }}
