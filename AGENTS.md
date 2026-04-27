@@ -1,0 +1,35 @@
+# AGENTS.md
+
+Entry point for AI agents working on `my-cli-app` — a Rust CLI kickstart template.
+
+last-synced-commit: (set this to the first commit hash after init)
+
+## How to use this file
+
+Load only the domain doc(s) relevant to the user's prompt. Do not read every doc up-front.
+
+- Subcommand, CLI flag, or `main.rs` changes → [docs/cli-commands.md](docs/cli-commands.md)
+- Config file format, figment sources, or the `Config` struct → [docs/configuration.md](docs/configuration.md)
+- Adding or reviewing `trace!`/`debug!`/`warn!` calls → [docs/logging.md](docs/logging.md)
+- Cutting a release, tag format, changelog preview → [docs/releasing.md](docs/releasing.md)
+- Updating this file after new commits land → [docs/update-agents.md](docs/update-agents.md)
+
+## Domain map (path → doc)
+
+| Path | Doc |
+|---|---|
+| `src/main.rs`, `src/commands/**` | [docs/cli-commands.md](docs/cli-commands.md) |
+| `src/config.rs` | [docs/configuration.md](docs/configuration.md) |
+| `Cargo.toml`, `Cargo.lock` | cross-cutting — update whichever domain(s) the new/removed dep touches |
+| `log` calls anywhere | [docs/logging.md](docs/logging.md) |
+| `.github/workflows/releases.yml`, `cliff.toml` | [docs/releasing.md](docs/releasing.md) |
+
+## Project-wide conventions
+
+- Edition 2024, `anyhow::Result` in command entry points, `tracing`/`tracing-subscriber` for logging.
+- Async is optional; if used, confine it to a dedicated module and drive it with a `tokio` runtime in commands.
+- Release profile uses LTO + `opt-level = "s"` + `strip = true` — avoid adding heavyweight dependencies without reason.
+
+## Staying current
+
+Before non-trivial work, follow [docs/update-agents.md](docs/update-agents.md) to diff the repo against `last-synced-commit` and refresh any affected domain doc, then bump the hash.
